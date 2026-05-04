@@ -1,0 +1,43 @@
+# 三甲医院CSSD配置预设
+# 适用于大型三级甲等医院，手术量大，并发消毒需求高
+
+cssd:
+  # 消毒锅数量（三甲医院通常配备4-6台高压灭菌器）
+  sterilizer_count: 5
+  # 平均服务时间（分钟/批次），三甲快节奏约25分钟/批
+  service_time_avg: 25.0
+  # 服务时间标准差（分钟）
+  service_time_std: 4.0
+
+simulation:
+  # 到达率 λ（每分钟到达的手术器械包数）
+  # 三甲医院日均手术量约80-120台，每台手术约1-2个器械包
+  # 按100台/天，1.5包/台 = 150包/天 = 150/(24*60) ≈ 0.104/分钟
+  arrival_rate_lambda: 0.104
+  # 服务率 μ（每分钟服务完成的器械包数）
+  # 基于 service_time_avg=25分钟/批次
+  service_rate_mu: 0.040
+  # 仿真时长（天）
+  simulation_duration_days: 60
+  # 预热期（天）
+  warmup_days: 7
+  # 随机种子
+  random_seed: 42
+
+buffer:
+  # 建议库存的分位数
+  percentile: 0.95
+  # 安全系数
+  safety_factor: 1.2
+
+thresholds:
+  # 延误阈值（分钟）
+  delay_threshold_minutes: 10
+  # 利用率警告阈值
+  utilization_warning: 0.70
+  # 利用率危险阈值
+  utilization_danger: 0.85
+
+# 预设说明
+description: "三甲医院配置，适用于日均80-120台手术的大型综合医院"
+hospital_type: "tier3"

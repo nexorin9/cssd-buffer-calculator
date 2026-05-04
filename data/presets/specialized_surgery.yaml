@@ -1,0 +1,60 @@
+# 专科医院CSSD配置预设
+# 适用于骨科、心外科等专科医院，手术量中等但季节波动大
+
+cssd:
+  # 消毒锅数量（专科医院通常3-4台）
+  sterilizer_count: 3
+  # 平均服务时间（分钟/批次），专科器械包较复杂
+  service_time_avg: 35.0
+  # 服务时间标准差（分钟）
+  service_time_std: 6.0
+
+simulation:
+  # 到达率 λ（每分钟到达的手术器械包数）
+  # 专科医院日均手术量约20-40台，按30台/天，1.8包/台 = 54包/天 = 54/(24*60) ≈ 0.038/分钟
+  arrival_rate_lambda: 0.038
+  # 服务率 μ（每分钟服务完成的器械包数）
+  # 基于 service_time_avg=35分钟/批次
+  service_rate_mu: 0.029
+  # 仿真时长（天）
+  simulation_duration_days: 45
+  # 预热期（天）
+  warmup_days: 7
+  # 随机种子
+  random_seed: 42
+
+buffer:
+  # 建议库存的分位数
+  percentile: 0.95
+  # 安全系数（季节波动大，安全系数稍高）
+  safety_factor: 1.25
+
+thresholds:
+  # 延误阈值（分钟）
+  delay_threshold_minutes: 10
+  # 利用率警告阈值
+  utilization_warning: 0.70
+  # 利用率危险阈值
+  utilization_danger: 0.85
+
+# 季节性配置（用于UI显示）
+seasonal:
+  # 季节波动系数（相对1.0，>1表示高峰期）
+  # 春秋季为骨科手术旺季（天气适宜术后恢复）
+  factors:
+    1: 0.80   # 1月 - 冬季淡季
+    2: 0.85   # 2月 - 春节期间
+    3: 0.95   # 3月 - 逐步回升
+    4: 1.10   # 4月 - 春季旺季
+    5: 1.15   # 5月 - 旺季
+    6: 1.05   # 6月 - 初夏
+    7: 0.95   # 7月 - 夏季
+    8: 0.90   # 8月 - 暑期
+    9: 1.10   # 9月 - 秋季回升
+    10: 1.20  # 10月 - 秋季旺季
+    11: 1.10  # 11月 - 旺季
+    12: 0.90  # 12月 - 年末
+
+# 预设说明
+description: "专科医院配置，适用于骨科、心外科等手术季节波动较大的专科医院"
+hospital_type: "specialized"

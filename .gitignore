@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+.venv/
+venv/
+ENV/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+coverage/
+*.log
+
+# Data
+data/*.csv
+data/*.xlsx
+data/results/
+logs/
+
+# Environment
+.env
+.env.local
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Misc
+.DS_Store
+*.tmp
+*.temp
+score.json

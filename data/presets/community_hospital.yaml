@@ -1,0 +1,42 @@
+# 社区医院CSSD配置预设
+# 适用于基层医疗机构，手术量较小，并发需求低
+
+cssd:
+  # 消毒锅数量（社区医院通常1-2台）
+  sterilizer_count: 2
+  # 平均服务时间（分钟/批次），社区医院节奏较慢
+  service_time_avg: 45.0
+  # 服务时间标准差（分钟）
+  service_time_std: 8.0
+
+simulation:
+  # 到达率 λ（每分钟到达的手术器械包数）
+  # 社区医院日均手术量约5-15台，按10台/天，1包/台 = 10包/天 = 10/(24*60) ≈ 0.007/分钟
+  arrival_rate_lambda: 0.007
+  # 服务率 μ（每分钟服务完成的器械包数）
+  # 基于 service_time_avg=45分钟/批次
+  service_rate_mu: 0.022
+  # 仿真时长（天）
+  simulation_duration_days: 30
+  # 预热期（天）
+  warmup_days: 5
+  # 随机种子
+  random_seed: 42
+
+buffer:
+  # 建议库存的分位数
+  percentile: 0.90
+  # 安全系数
+  safety_factor: 1.15
+
+thresholds:
+  # 延误阈值（分钟），社区医院对延误容忍度稍高
+  delay_threshold_minutes: 15
+  # 利用率警告阈值
+  utilization_warning: 0.65
+  # 利用率危险阈值
+  utilization_danger: 0.80
+
+# 预设说明
+description: "社区医院配置，适用于日均5-15台手术的基层医疗机构"
+hospital_type: "community"

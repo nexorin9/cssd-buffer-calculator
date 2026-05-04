@@ -1,0 +1,43 @@
+# CSSD器械包缓冲库存计算器 - 示例配置
+# 基于 sample_surgery_daily.csv 和 sample_cssd_config.csv 数据
+
+cssd:
+  # 消毒锅数量
+  sterilizer_count: 3
+  # 平均服务时间（分钟/批次）
+  service_time_avg: 30.0
+  # 服务时间标准差（分钟）
+  service_time_std: 5.0
+
+simulation:
+  # 到达率 λ（每分钟到达的手术器械包数）
+  # 基于 sample_surgery_daily.csv 计算：日均约16包/天 = 16/(24*60) ≈ 0.011/分钟
+  arrival_rate_lambda: 0.011
+  # 服务率 μ（每分钟服务完成的器械包数）
+  # 基于 service_time_avg=30分钟/批次
+  service_rate_mu: 0.033
+  # 仿真时长（天）
+  simulation_duration_days: 30
+  # 预热期（天），用于排除仿真初始不稳定状态
+  warmup_days: 5
+  # 随机种子（用于结果复现）
+  random_seed: 42
+
+buffer:
+  # 建议库存的分位数
+  percentile: 0.95
+  # 安全系数（建议库存 = 分位数 × 安全系数）
+  safety_factor: 1.2
+
+thresholds:
+  # 延误阈值（分钟），超过此时间视为延误
+  delay_threshold_minutes: 10
+  # 利用率警告阈值
+  utilization_warning: 0.7
+  # 利用率危险阈值
+  utilization_danger: 0.85
+
+# 数据文件路径
+data:
+  surgery_file: sample_surgery_daily.csv
+  cssd_config_file: sample_cssd_config.csv
